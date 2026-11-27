@@ -398,3 +398,9 @@ footer li a:hover{color:var(--gold);background:rgba(194,158,78,.14);padding:2px 
 .suite{background:var(--sand);text-align:center;padding:70px 0}
 .suite h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:26px}
 .suite .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+
+/* Regard différent (Qui suis-je) */
+.about strong{color:var(--ink);font-weight:600}
+.about .regard{border-left:2px solid var(--gold);padding:4px 0 4px 22px;margin:0 0 22px}
+.about .regard p{margin-bottom:10px}
+.about .regard p.regard-titre{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-d);margin-bottom:8px}

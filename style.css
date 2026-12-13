@@ -242,6 +242,14 @@ details p{margin-top:12px;color:var(--ink2);font-size:17.5px}
 .proj .loc{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
 .proj h3{font-size:28px;margin:6px 0 10px}
 .proj p{font-size:17px;color:var(--ink2)}
+.pimg{overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.proj details.pdet{border-bottom:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:18px}
+.proj details.pdet summary{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.proj details.pdet h4{font-size:16px;font-weight:600;margin:18px 0 0;color:var(--ink)}
+.proj details.pdet p{font-size:16px;margin-top:8px}
+.proj details.pdet figure{margin:16px 0 0}
+.proj details.pdet figure img{width:100%;height:auto;display:block}
 
 /* TERRAINS */
 .terrains .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}

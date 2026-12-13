@@ -412,3 +412,21 @@ footer li a:hover{color:var(--gold);background:rgba(194,158,78,.14);padding:2px 
 .about .regard{border-left:2px solid var(--gold);padding:4px 0 4px 22px;margin:0 0 22px}
 .about .regard p{margin-bottom:10px}
 .about .regard p.regard-titre{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-d);margin-bottom:8px}
+
+/* Photos agrandies (visionneuse) */
+.zoomable{cursor:zoom-in;transition:transform .5s,opacity .3s}
+.pimg .zoomable:hover{transform:scale(1.03)}
+.zoomable:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(18,16,14,.97);display:flex;align-items:center;justify-content:center;padding:60px 70px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;display:block;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb figcaption{color:#e7e2d9;font-size:15px;margin-top:14px;text-align:center}
+.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;line-height:1;opacity:.85;transition:.2s}
+.lb button:hover,.lb button:focus-visible{opacity:1;color:var(--gold)}
+.lb-x{top:14px;right:22px;font-size:46px}
+.lb-p,.lb-n{top:50%;transform:translateY(-50%);font-size:64px;padding:10px 14px}
+.lb-p{left:8px}.lb-n{right:8px}
+.lb-p[hidden],.lb-n[hidden],.lb-c[hidden]{display:none}
+.lb-c{position:absolute;top:24px;left:28px;color:#bdb6aa;font-size:14px;letter-spacing:.15em}
+@media(max-width:700px){.lb{padding:56px 8px 40px}.lb-p,.lb-n{font-size:46px;top:auto;bottom:8px;transform:none}.lb img{max-height:calc(100vh - 170px)}}

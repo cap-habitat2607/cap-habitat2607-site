@@ -26,11 +26,16 @@ const P=[["notaire","Notaire"],["courtier","Courtier"],["diag","Diagnostiqueur"]
 const pg=document.getElementById('pgrid'); if(pg) pg.innerHTML=P.map(p=>`<div class="p"><svg viewBox="0 0 24 24">${ic[p[0]]}</svg><div>${p[1]}</div></div>`).join('');
 
 
+// Adresse e-mail reconstituée au chargement : les robots qui aspirent les adresses ne la voient pas
+document.querySelectorAll('a.em').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;});
 // Compteur de caractères du message
 (()=>{const m=document.getElementById('f-msg'),c=document.getElementById('f-cpt');if(!m)return;
 m.addEventListener('input',()=>{const n=m.value.trim().length;c.textContent=n<100?`(encore ${100-n} caractères minimum)`:'✓';c.style.color=n<100?'':'var(--gold-d)';});})();
 // Formulaire : envoi vers contact.php (hébergement OVH)
-const cf=document.getElementById('cform'); if(cf) cf.addEventListener('submit',async e=>{
+const cf=document.getElementById('cform');
+// Anti-robots : heure d'ouverture de la page (un envoi en moins de 5 secondes est refusé)
+if(cf){const t=document.createElement('input');t.type='hidden';t.name='t0';t.value=Date.now();cf.appendChild(t);}
+if(cf) cf.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,ok=document.getElementById('cok');
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});const t=await r.text();
     if(!r.ok||!t.includes('OK'))throw 0;ok.textContent='Merci, votre message est bien envoyé. Je vous réponds rapidement.';f.reset();ok.style.display='block';}

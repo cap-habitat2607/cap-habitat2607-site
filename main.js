@@ -125,7 +125,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const cv=document.createElement('canvas'); cv.className='snow'; cv.setAttribute('aria-hidden','true');
   document.body.appendChild(cv); const cx=cv.getContext('2d');
   let W,H,dpr,fl=[];
-  const nouveau=(haut)=>({x:Math.random()*W,y:haut?-10:Math.random()*H,r:1+Math.random()*2.6,v:.25+Math.random()*.6,a:Math.random()*6.28,o:.35+Math.random()*.5});
+  const nouveau=(haut)=>({x:Math.random()*W,y:haut?-10:Math.random()*H,r:2.2+Math.random()*3.3,v:.3+Math.random()*.6,a:Math.random()*6.28,o:.6+Math.random()*.35});
   const taille=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     const n=Math.round(Math.min(90,W*H/14000)); while(fl.length<n)fl.push(nouveau(false)); fl.length=n;};
   taille(); addEventListener('resize',taille);
@@ -137,7 +137,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       f.a+=.01; f.y+=f.v-dy*f.r*.08; f.x+=Math.sin(f.a)*.35;
       if(f.y>H+10)Object.assign(f,nouveau(true)); if(f.y<-12)f.y=H+8;
       if(f.x>W+10)f.x=-10; if(f.x<-10)f.x=W+10;
-      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.28); cx.fillStyle=`rgba(255,255,255,${f.o})`; cx.shadowColor='rgba(120,110,90,.35)'; cx.shadowBlur=2; cx.fill();
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.28); cx.fillStyle=`rgba(255,255,255,${f.o})`; cx.shadowColor='rgba(90,80,60,.45)'; cx.shadowBlur=4; cx.fill();
     }
     if(!document.hidden) requestAnimationFrame(boucle);
   };

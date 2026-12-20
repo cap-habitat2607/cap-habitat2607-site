@@ -159,3 +159,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(boucle);});
   requestAnimationFrame(boucle);
 })();
+
+// Photo d'accueil enneigée jusqu'au 27 février 2027 inclus, retour automatique le 28 février à la photo habituelle
+if(Date.now()>=Date.parse('2027-02-28T00:00:00+01:00')) document.querySelectorAll('img.land[src*="hero-hiver"]').forEach(i=>{i.src='hero.jpg';if(i.alt)i.alt='Belle maison avec piscine et jardin dans la Drôme';});

@@ -430,3 +430,12 @@ footer li a:hover{color:var(--gold);background:rgba(194,158,78,.14);padding:2px 
 .lb-p[hidden],.lb-n[hidden],.lb-c[hidden]{display:none}
 .lb-c{position:absolute;top:24px;left:28px;color:#bdb6aa;font-size:14px;letter-spacing:.15em}
 @media(max-width:700px){.lb{padding:56px 8px 40px}.lb-p,.lb-n{font-size:46px;top:auto;bottom:8px;transform:none}.lb img{max-height:calc(100vh - 170px)}}
+
+/* Fêtes de fin d'année : bandeau de fermeture + neige (retirés automatiquement le 4 janvier 2027 à 7 h) */
+.notice{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--gold);color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:10px 48px}
+.notice b{font-weight:700}
+.notice button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px;opacity:.85}
+.notice button:hover{opacity:1}
+body.has-notice header{top:var(--nb-h,40px)}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+@media(max-width:700px){.notice{font-size:13px;padding:8px 40px}}

@@ -102,3 +102,45 @@ const onS=()=>hd.classList.toggle('solid',scrollY>60);onS();addEventListener('sc
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ===== Fêtes de fin d'année =====
+// Tout s'arrête automatiquement le lundi 4 janvier 2027 à 7 h (heure de Paris) : rien à retirer à la main.
+(()=>{
+  const FIN=Date.parse('2027-01-04T07:00:00+01:00');
+  if(Date.now()>=FIN) return;
+
+  // 1) Bandeau de fermeture en haut de page
+  const nb=document.createElement('div'); nb.className='notice'; nb.setAttribute('role','status');
+  nb.innerHTML='<span>❄ Fermeture de fin d\'année : <b>du mardi 22 décembre au soir au lundi 4 janvier au matin</b>. Joyeuses fêtes !</span><button aria-label="Masquer ce message">&times;</button>';
+  let cache=false; try{cache=sessionStorage.getItem('notice-fetes')==='1';}catch(_){}
+  if(!cache){
+    document.body.prepend(nb); document.body.classList.add('has-notice');
+    const ht=()=>document.documentElement.style.setProperty('--nb-h',nb.offsetHeight+'px'); ht(); addEventListener('resize',ht);
+    nb.querySelector('button').onclick=()=>{nb.remove();document.body.classList.remove('has-notice');document.documentElement.style.setProperty('--nb-h','0px');try{sessionStorage.setItem('notice-fetes','1');}catch(_){}};
+    setTimeout(()=>{if(nb.isConnected)nb.querySelector('button').click();},Math.min(FIN-Date.now(),2147483000));
+  }
+
+  // 2) Voile de flocons qui tombent doucement (ne gêne ni les clics ni la lecture)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=document.createElement('canvas'); cv.className='snow'; cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv); const cx=cv.getContext('2d');
+  let W,H,dpr,fl=[];
+  const nouveau=(haut)=>({x:Math.random()*W,y:haut?-10:Math.random()*H,r:1+Math.random()*2.6,v:.25+Math.random()*.6,a:Math.random()*6.28,o:.35+Math.random()*.5});
+  const taille=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(90,W*H/14000)); while(fl.length<n)fl.push(nouveau(false)); fl.length=n;};
+  taille(); addEventListener('resize',taille);
+  let dy=0,ly=scrollY; addEventListener('scroll',()=>{dy+=(scrollY-ly)*.15;ly=scrollY;},{passive:true});
+  const boucle=()=>{
+    if(Date.now()>=FIN){cv.remove();return;}
+    cx.clearRect(0,0,W,H); dy*=.9;
+    for(const f of fl){
+      f.a+=.01; f.y+=f.v-dy*f.r*.08; f.x+=Math.sin(f.a)*.35;
+      if(f.y>H+10)Object.assign(f,nouveau(true)); if(f.y<-12)f.y=H+8;
+      if(f.x>W+10)f.x=-10; if(f.x<-10)f.x=W+10;
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.28); cx.fillStyle=`rgba(255,255,255,${f.o})`; cx.shadowColor='rgba(120,110,90,.35)'; cx.shadowBlur=2; cx.fill();
+    }
+    if(!document.hidden) requestAnimationFrame(boucle);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(boucle);});
+  requestAnimationFrame(boucle);
+})();

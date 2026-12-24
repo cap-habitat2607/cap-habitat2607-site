@@ -35,10 +35,11 @@ p,li{color:#44403c;font-size:15px}
 Carte professionnelle n° CP 3101 2018 000 030 369 délivrée par la CCI de Toulouse · RCS 521 907 519 · TVA intracommunautaire FR76521907519.<br>
 Garantie d'assurance de la responsabilité civile professionnelle et garantie financière par MS AMLIN SE, 22 rue Georges Picquart, 75017 Paris, police n° 2025PCAQ01.<br>
 Garantie financière par SO.CA.F, 26 avenue de Suffren, 75015 Paris (110 000 € au titre de l'activité de transactions sur immeubles et fonds de commerce, non-détention de fonds), sociétaire SP 28 28.<br>
-<a href="https://bskimmobilier.com/bareme">Consulter le barème des honoraires de transaction (BSK Immobilier)</a>.</p>
+<a href="https://bskimmobilier.com/bareme">Consulter le barème des honoraires de transaction (BSK Immobilier)</a>.<br>
+Médiateur de la consommation de BSK Immobilier : AME CONSO, 197 boulevard Saint-Germain, 75007 Paris · <a href="https://www.mediationconso-ame.com">www.mediationconso-ame.com</a>. En cas de litige, tout consommateur peut le saisir dans les conditions prévues aux articles L. 611-1 et suivants du Code de la consommation.</p>
 
 <h2>2. Achat, valorisation et revente de biens</h2>
-<p>SASU ETHANOL, enregistrée au RCS de Romans-sur-Isère sous le n° 904 825 544 00011, assurée par TETRIS.<br>
+<p>SASU ETHANOL, enregistrée au RCS de Romans-sur-Isère sous le n° 904 825 544 00011, assurée par <span id="assureur-ethanol">TETRIS</span>.<br>
 Siège social : 1800 route du Hameau, 26530 Le Grand-Serre · Capital social : 1 000 €</p>
 
 <h2>Hébergement</h2>
@@ -57,6 +58,8 @@ Siège social : 1800 route du Hameau, 26530 Le Grand-Serre · Capital social : 1
 <h2>Cookies</h2>
 <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Les polices de caractères sont hébergées sur le site. Sur la page d'accueil, les photos de profil des auteurs d'avis sont chargées depuis les serveurs de Google, qui reçoit alors votre adresse IP.</p>
 </main>
-<script>document.querySelectorAll('a.em').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;});</script>
+<script>document.querySelectorAll('a.em').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;});
+// Changement d'assureur de la SASU Ethanol : automatique au 1er janvier 2027
+if(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00'))document.getElementById('assureur-ethanol').textContent='ASSURMAX';</script>
 </body>
 </html>

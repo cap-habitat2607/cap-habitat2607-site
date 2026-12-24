@@ -453,3 +453,7 @@ button[disabled]{opacity:.6;cursor:wait}
 }
 @media (max-width:380px){.cetapes{grid-template-columns:1fr}.p{padding:22px 6px;font-size:14.5px}.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 summary{padding-right:8px}
+
+.proj .plist{list-style:none;margin:8px 0 0;padding:0}
+.proj .plist li{position:relative;padding-left:18px;font-size:17px;color:var(--ink2);margin-top:6px}
+.proj .plist li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}

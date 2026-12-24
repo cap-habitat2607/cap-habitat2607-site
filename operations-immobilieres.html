@@ -16,10 +16,9 @@
 <meta name="theme-color" content="#1C1917">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cap-habitat2607.fr/"},{"@type":"ListItem","position":2,"name":"Opérations immobilières","item":"https://cap-habitat2607.fr/operations-immobilieres.html"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220e">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=20261224a">
+<link rel="stylesheet" href="style.css?v=20261224a">
 </head>
 <body>
 <!-- Logo (reprise du logo Cap Habitat 26-07 : maison au double toit avec cheminée) -->
@@ -52,7 +51,7 @@
 
 <!-- BANDEAU -->
 <section class="phero">
-  <img class="land" src="hero-hiver.jpg" alt="" aria-hidden="true">
+  <img class="land" src="hero-hiver.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Accueil</a> › Opérations immobilières</div>
     <h1>Opérations immobilières <em>en Drôme-Ardèche</em></h1>
@@ -82,7 +81,7 @@
         <li>Pas de condition suspensive de prêt</li>
         <li>Signature chez le notaire selon un calendrier convenu d'avance</li>
       </ul>
-      <a href="#contact" class="btn btn-gold">Proposer mon bien</a>
+      <a href="#contact" class="btn btn-gold" data-projet="Proposer mon bien au rachat en l'état">Proposer mon bien</a>
     </div>
   </div>
 </section>
@@ -96,12 +95,12 @@
       <p>Particulier, héritier, propriétaire bailleur : chaque situation a sa solution. Trouvez la vôtre.</p>
     </div>
     <div class="sgrid reveal">
-      <a href="#contact" class="sit"><h3>Bien à rénover</h3><p>Maison ancienne, travaux lourds, passoire thermique : je rachète en l'état et je me charge du chantier.</p><span>Faire étudier →</span></a>
-      <a href="#contact" class="sit"><h3>Succession et indivision</h3><p>Un interlocuteur unique pour tous les héritiers, une offre claire et un calendrier qui respecte chacun.</p><span>Faire étudier →</span></a>
-      <a href="#contact" class="sit"><h3>Bien occupé</h3><p>Logement loué ou occupé : la vente reste possible, sans attendre le départ du locataire.</p><span>Faire étudier →</span></a>
-      <a href="#contact" class="sit"><h3>Immeuble de rapport</h3><p>Petit collectif, immeuble mixte commerce-logements : étude de rentabilité et offre globale.</p><span>Faire étudier →</span></a>
-      <a href="#contact" class="sit"><h3>Grange, tènement, terrain divisible</h3><p>Grand terrain, corps de ferme, bâtiment à transformer : j'étudie le potentiel de division et de construction.</p><span>Faire étudier →</span></a>
-      <a href="#contact" class="sit"><h3>Vente rapide et discrète</h3><p>Mutation, séparation, besoin de liquidités : une vente sans annonce publique ni défilé de visites.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Bien à rénover</h3><p>Maison ancienne, travaux lourds, passoire thermique : je rachète en l'état et je me charge du chantier.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Succession et indivision</h3><p>Un interlocuteur unique pour tous les héritiers, une offre claire et un calendrier qui respecte chacun.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Bien occupé</h3><p>Logement loué ou occupé : la vente reste possible, sans attendre le départ du locataire.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Immeuble de rapport</h3><p>Petit collectif, immeuble mixte commerce-logements : étude de rentabilité et offre globale.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Grange, tènement, terrain divisible</h3><p>Grand terrain, corps de ferme, bâtiment à transformer : j'étudie le potentiel de division et de construction.</p><span>Faire étudier →</span></a>
+      <a href="#contact" class="sit" data-projet="Proposer mon bien au rachat en l'état"><h3>Vente rapide et discrète</h3><p>Mutation, séparation, besoin de liquidités : une vente sans annonce publique ni défilé de visites.</p><span>Faire étudier →</span></a>
     </div>
   </div>
 </section>
@@ -133,7 +132,7 @@
     </div>
     <div class="rgrid reveal">
       <article class="proj">
-        <div class="pimg"><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-batisse-arbres.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Bâtisse en pierre et cyprès" width="788" height="559" loading="lazy"></div>
+        <div class="pimg"><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-batisse-arbres.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Bâtisse en pierre et cyprès" width="788" height="559" loading="lazy"></div>
         <div class="b">
           <div class="loc">Drôme · 26</div>
           <h3>Bourg-de-Péage</h3>
@@ -143,22 +142,22 @@
             <p>Cap Habitat 26-07 achète à Bourg-de-Péage une grande bâtisse ancienne, située face au bois des Naix. Murs en galets, encadrements en pierre, cyprès : le lieu a du caractère, et nous voulons le garder.</p>
             <h4>3&nbsp;logements, sans copropriété</h4>
             <p>Nous divisons la bâtisse en 3&nbsp;logements distincts. Chaque acquéreur est propriétaire de son bien, sans copropriété : pas de syndic, pas de charges communes, chacun décide pour chez soi.</p>
-            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-facades-pierre.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Façades en pierre et galets, jardin" width="1599" height="1508" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-facades-pierre.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Façades en pierre et galets, jardin" width="1599" height="1508" loading="lazy"></figure>
             <h4>Le préau devient une habitation</h4>
             <p>L'un des acquéreurs a transformé le préau en habitation. La bâtisse se prête à ce genre de projet : chacun peut l'adapter à sa façon de vivre.</p>
-            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-preau.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Préau, charpente bois et piliers en pierre" width="1600" height="1200" loading="lazy"></figure>
-            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-dependance-arcades.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Dépendance avec arcades et terrasse" width="1600" height="1200" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-preau.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Préau, charpente bois et piliers en pierre" width="1600" height="1200" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-dependance-arcades.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Dépendance avec arcades et terrasse" width="1600" height="1200" loading="lazy"></figure>
             <h4>2&nbsp;terrains à bâtir</h4>
             <p>Nous détachons aussi 2&nbsp;parcelles constructibles : l'une de 1&nbsp;154&nbsp;m², l'autre de 420&nbsp;m².</p>
-            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-terrain-a-batir-1.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Terrain à bâtir arboré, cyprès et olivier" width="1600" height="1004" loading="lazy"></figure>
-            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-terrain-a-batir-2.jpg" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Terrain à bâtir, vue d'ensemble" width="1600" height="720" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-terrain-a-batir-1.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Terrain à bâtir arboré, cyprès et olivier" width="1600" height="1004" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-bourg-de-peage-drome-26-terrain-a-batir-2.webp" alt="CAP HABITAT 2607 – Bourg-de-Péage (26) – Terrain à bâtir, vue d'ensemble" width="1600" height="720" loading="lazy"></figure>
             <h4>Notre façon de faire</h4>
             <p>Une seule grande propriété devient 3&nbsp;logements et 2&nbsp;terrains. Le bâti ancien est conservé, et chaque lot est simple à acheter et à vivre.</p>
           </details>
         </div>
       </article>
       <article class="proj">
-        <div class="pimg"><img src="photos/cap-habitat-2607-genissieux-drome-26-facade-maison.jpg" alt="CAP HABITAT 2607 – Génissieux (26) – Façade de la maison, volets bois et véranda" width="1600" height="1067" loading="lazy"></div>
+        <div class="pimg"><img src="photos/cap-habitat-2607-genissieux-drome-26-facade-maison.webp" alt="CAP HABITAT 2607 – Génissieux (26) – Façade de la maison, volets bois et véranda" width="1600" height="1067" loading="lazy"></div>
         <div class="b">
           <div class="loc">Drôme · 26</div>
           <h3>Génissieux</h3>
@@ -168,7 +167,7 @@
             <p>Cap Habitat 26-07 achète une maison familiale à Génissieux, sur un grand terrain arboré. Platane centenaire, puits en pierre, olivier, vue sur le Vercors : le lieu a une vraie âme, et nous la gardons.</p>
             <h4>Notre démarche</h4>
             <p>Le terrain est plus grand que ce dont la maison a besoin. Nous le divisons en deux : la maison garde sa cour, son platane et son jardin, et la parcelle libérée accueille une maison neuve. Deux familles vivent ainsi là où il n'y en avait qu'une.</p>
-            <figure><img src="photos/cap-habitat-2607-genissieux-drome-26-vue-vercors-cour-jardin.jpg" alt="CAP HABITAT 2607 – Génissieux (26) – Vue Vercors depuis l'étage : cour pavée, platane, puits et jardin" width="1600" height="1067" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-genissieux-drome-26-vue-vercors-cour-jardin.webp" alt="CAP HABITAT 2607 – Génissieux (26) – Vue Vercors depuis l'étage : cour pavée, platane, puits et jardin" width="1600" height="1067" loading="lazy"></figure>
             <h4>Un projet maîtrisé, avec un constructeur partenaire</h4>
             <p>Un constructeur local s'est occupé de la maison neuve. De notre côté, nous avons géré le terrain et le projet du début à la fin. Budget, calendrier et intégration au quartier étaient fixés dès le départ.</p>
             <h4>Notre façon de faire</h4>
@@ -177,7 +176,7 @@
         </div>
       </article>
       <article class="proj">
-        <div class="pimg"><img src="photos/cap-habitat-2607-romans-sur-isere-drome-26-terrain-parc-arbore.jpg" alt="CAP HABITAT 2607 – Romans-sur-Isère (26) – Terrain et parc arboré" width="905" height="1600" loading="lazy" style="object-position:50% 48%"></div>
+        <div class="pimg"><img src="photos/cap-habitat-2607-romans-sur-isere-drome-26-terrain-parc-arbore.webp" alt="CAP HABITAT 2607 – Romans-sur-Isère (26) – Terrain et parc arboré" width="905" height="1600" loading="lazy" style="object-position:50% 48%"></div>
         <div class="b">
           <div class="loc">Drôme · 26</div>
           <h3>Romans-sur-Isère</h3>
@@ -189,14 +188,14 @@
             <p><b>La maison de 300&nbsp;m².</b> Nous envisageons d'abord de la diviser en deux logements distincts. Un acquéreur se positionne finalement sur la totalité : la maison reste entière.</p>
             <p><b>Un terrain constructible de plus de 2&nbsp;000&nbsp;m²,</b> pour un projet de construction.</p>
             <p><b>Une petite maison à rénover entièrement,</b> pour la refaire à son goût.</p>
-            <figure><img src="photos/cap-habitat-2607-romans-sur-isere-drome-26-batisses-et-parc.jpg" alt="CAP HABITAT 2607 – Romans-sur-Isère (26) – Bâtisses en pierre et parc arboré" width="1600" height="1200" loading="lazy"></figure>
+            <figure><img src="photos/cap-habitat-2607-romans-sur-isere-drome-26-batisses-et-parc.webp" alt="CAP HABITAT 2607 – Romans-sur-Isère (26) – Bâtisses en pierre et parc arboré" width="1600" height="1200" loading="lazy"></figure>
             <h4>Notre façon de faire</h4>
             <p>Nous adaptons le projet à la demande. La division en deux logements était prévue, mais nous avons préféré répondre à l'acquéreur qui voulait toute la maison. Une seule propriété devient ainsi trois projets clairs.</p>
           </details>
         </div>
       </article>
     </div>
-    <div style="text-align:center;margin-top:44px" class="reveal"><a href="#contact" class="btn btn-dark">J'ai un bien à valoriser</a></div>
+    <div style="text-align:center;margin-top:44px" class="reveal"><a href="#contact" class="btn btn-dark" data-projet="Proposer mon bien au rachat en l'état">J'ai un bien à valoriser</a></div>
   </div>
 </section>
 
@@ -267,11 +266,11 @@
     </div>
     <div class="fbot">
       <span>© 2026 Cap Habitat 26-07 · Transaction : Claude Germain, EI, agent commercial mandataire BSK Immobilier, RSAC Romans-sur-Isère n° 509 135 885 00051 · Opérations immobilières : SASU Ethanol, RCS Romans-sur-Isère n° 904 825 544 00011 · Deux structures indépendantes</span>
-      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html">Politique de confidentialité</a></span>
+      <span><a href="https://bskimmobilier.com/bareme">Honoraires de transaction</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html">Politique de confidentialité</a></span>
     </div>
   </div>
 </footer>
 
-<script src="main.js?v=20261220e"></script>
+<script src="main.js?v=20261224a"></script>
 </body>
 </html>

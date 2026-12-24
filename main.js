@@ -33,14 +33,19 @@ document.querySelectorAll('a.em').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.
 m.addEventListener('input',()=>{const n=m.value.trim().length;c.textContent=n<100?`(encore ${100-n} caractères minimum)`:'✓';c.style.color=n<100?'':'var(--gold-d)';});})();
 // Formulaire : envoi vers contact.php (hébergement OVH)
 const cf=document.getElementById('cform');
-// Anti-robots : heure d'ouverture de la page (un envoi en moins de 5 secondes est refusé)
-if(cf){const t=document.createElement('input');t.type='hidden';t.name='t0';t.value=Date.now();cf.appendChild(t);}
+// Anti-robots : temps passé sur la page, mesuré ici (ne dépend pas de l'horloge du visiteur)
+const ouverture=performance.now();
 if(cf) cf.addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target,ok=document.getElementById('cok');
-  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});const t=await r.text();
-    if(!r.ok||!t.includes('OK'))throw 0;ok.textContent='Merci, votre message est bien envoyé. Je vous réponds rapidement.';f.reset();ok.style.display='block';}
+  e.preventDefault();const f=e.target,ok=document.getElementById('cok'),b=f.querySelector('button[type=submit]');
+  if(b.disabled)return; b.disabled=true; ok.style.display='none';
+  const d=new FormData(f); d.append('duree',Math.round(performance.now()-ouverture));
+  try{const r=await fetch(f.action,{method:'POST',body:d});const t=await r.text();
+    if(!r.ok||t.trim()!=='OK')throw 0;ok.textContent='Merci, votre message est bien envoyé. Je vous réponds rapidement.';f.reset();document.getElementById('f-cpt').textContent='(100 caractères minimum)';ok.style.display='block';}
   catch(_){document.getElementById('cerr').hidden=false;}
+  b.disabled=false;
 });
+// Les boutons « Demander une estimation », « Proposer mon bien »… présélectionnent le bon projet
+document.querySelectorAll('a[data-projet]').forEach(a=>a.addEventListener('click',()=>{const p=document.getElementById('f-projet');if(p)p.value=a.dataset.projet;}));
 
 // Avis Google : lit avis-google.php (mis à jour automatiquement depuis la fiche Google)
 (async()=>{
@@ -60,7 +65,7 @@ if(cf) cf.addEventListener('submit',async e=>{
     $('g-count').textContent=d.nombre+(d.nombre>1?' avis':' avis');
     if(d.lienFiche) $('g-fiche').href=d.lienFiche;
     $('g-list').innerHTML=(d.avis||[]).map(a=>`<div class="grev">
-      <div class="who"><div class="av">${a.photo?`<img src="${esc(a.photo)}" alt="" referrerpolicy="no-referrer">`:esc(a.auteur[0]||'G')}</div>
+      <div class="who"><div class="av">${a.photo?`<img src="${esc(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:esc(a.auteur[0]||'G')}</div>
       <div><b>${esc(a.auteur)}</b><small>${esc(a.date)} · Google</small></div></div>
       <div class="st">${etoiles(a.note)}</div>
       <p class="cut">${esc(a.texte)}</p>${a.texte.length>320?'<button onclick="this.previousElementSibling.classList.remove(\'cut\');this.remove()">Lire la suite</button>':''}</div>`).join('');
@@ -161,4 +166,4 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 })();
 
 // Photo d'accueil enneigée jusqu'au 27 février 2027 inclus, retour automatique le 28 février à la photo habituelle
-if(Date.now()>=Date.parse('2027-02-28T00:00:00+01:00')) document.querySelectorAll('img.land[src*="hero-hiver"]').forEach(i=>{i.src='hero.jpg';if(i.alt)i.alt='Belle maison avec piscine et jardin dans la Drôme';});
+if(Date.now()>=Date.parse('2027-02-28T00:00:00+01:00')) document.querySelectorAll('img.land[src*="hero-hiver"]').forEach(i=>{i.src='hero.webp';if(i.alt)i.alt='Belle maison avec piscine et jardin dans la Drôme';});

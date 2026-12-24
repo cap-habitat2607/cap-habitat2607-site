@@ -29,7 +29,7 @@ if (is_file($cache) && (time() - filemtime($cache)) < $DUREE_CACHE) { readfile($
 
 if ($CLE_API === '') {
   if (is_file($cache)) { readfile($cache); exit; }
-  echo json_encode(['erreur' => $ERREUR_CLE ?: 'cle_api_manquante', 'fichier_attendu' => $FICHIER_CLE, 'fichier_trouve' => is_file($FICHIER_CLE)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
+  echo json_encode(['erreur' => $ERREUR_CLE ?: 'cle_api_manquante'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
 }
 
 $url = 'https://places.googleapis.com/v1/places/' . rawurlencode($PLACE_ID) . '?languageCode=fr';

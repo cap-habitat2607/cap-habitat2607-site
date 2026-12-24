@@ -13,16 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Mét
 // 1. Piège à robots : ce champ invisible doit rester vide
 if (!empty($_POST['site_web'])) { exit('OK'); }
 // 2. Rapidité : un humain met plus de 5 secondes à remplir le formulaire ;
-//    sans ce champ (ajouté par main.js), l'envoi vient d'un robot
-$t0 = (int)($_POST['t0'] ?? 0);
-$ecoule = (int)(microtime(true) * 1000) - $t0;
-if ($t0 === 0 || $ecoule < 5000 || $ecoule > 86400000) { exit('OK'); }
+//    sans cette durée (mesurée par main.js), l'envoi vient d'un robot
+if (isset($_POST['duree'])) { $ecoule = (int)$_POST['duree']; }
+elseif (!empty($_POST['t0'])) { $ecoule = (int)(microtime(true) * 1000) - (int)$_POST['t0']; } // ancienne version encore en cache
+else { exit('OK'); }
+if ($ecoule < 5000) { exit('OK'); }
 // 3. Pas plus de 3 messages par heure depuis la même connexion
 $fic = sys_get_temp_dir() . '/caph_' . md5($_SERVER['REMOTE_ADDR'] ?? '') . '.txt';
 $envois = array_filter(explode(',', @file_get_contents($fic) ?: ''), fn($x) => $x !== '' && (int)$x > time() - 3600);
-if (count($envois) >= 3) { exit('OK'); }
-$envois[] = time();
-@file_put_contents($fic, implode(',', $envois));
+//    (le visiteur est prévenu et invité à téléphoner : aucun message perdu en silence)
+if (count($envois) >= 3) { http_response_code(429); exit('Trop de messages'); }
 
 function propre($v) { return trim(str_replace(["\r", "\n"], ' ', strip_tags($v ?? ''))); }
 
@@ -32,6 +32,7 @@ $email     = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 $projet    = propre($_POST['projet'] ?? '');
 $message   = trim(strip_tags($_POST['message'] ?? ''));
 
+if (mb_strlen($message) > 10000) { $message = mb_substr($message, 0, 10000); }
 if ($nom === '' || !$email || $telephone === '' || mb_strlen($message) < 100) { http_response_code(400); exit('Champs manquants'); }
 
 // ---------- Tri du démarchage (le message arrive quand même, mais marqué) ----------
@@ -71,5 +72,9 @@ $entetes = "From: Cap Habitat 26-07 <$expediteur>\r\n"
          . "MIME-Version: 1.0\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\n";
 
-if (mail($destinataire, $sujet, $corps, $entetes)) { echo 'OK'; }
+if (mail($destinataire, $sujet, $corps, $entetes)) {
+  $envois[] = time();
+  @file_put_contents($fic, implode(',', $envois));
+  echo 'OK';
+}
 else { http_response_code(500); echo 'Erreur'; }
